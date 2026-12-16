@@ -9,17 +9,18 @@ import orderRouter from './routes/orderRouter.js'
 dotenv.config()
 
 const mongoUri = process.env.MONGO_URI
+// console.log("MONGO_URI exists:", !!mongoUri);
+// console.log("MONGO_URI starts correctly:", mongoUri?.startsWith("mongodb://") || mongoUri?.startsWith("mongodb+srv://"));
 
 mongoose.connect(mongoUri).then(
     ()=>{
         console.log("Connected to MongoDB")
     }
 ).catch(
-    ()=>{
-        console.log("Error connecting to MongoDB")
+    (error)=>{
+        console.log("Error connecting to MongoDB", error.message)
     }
 )
-
 
 const app = express()
 
